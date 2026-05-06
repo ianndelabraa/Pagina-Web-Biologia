@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía de Anatomía y Fisiología Humana | 4° semestre, Grupo 16</title>
+  <style>
+    :root{
+      --azul:#102a43;
+      --azul2:#1f4e79;
+      --turquesa:#00a8a8;
+      --verde:#2f9e44;
+      --coral:#ef6351;
+      --morado:#6f42c1;
+      --crema:#f8f4ea;
+      --gris:#eef2f7;
+      --texto:#233142;
+      --blanco:#ffffff;
+      --sombra:0 18px 45px rgba(16,42,67,.16);
+      --radio:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--texto);
+      background:
+        radial-gradient(circle at top left, rgba(0,168,168,.16), transparent 34rem),
+        radial-gradient(circle at top right, rgba(239,99,81,.12), transparent 30rem),
+        linear-gradient(180deg,#f7fbff 0%,#fff 48%,#f8f4ea 100%);
+      line-height:1.65;
+    }
+    header{
+      min-height:92vh;
+      display:grid;
+      place-items:center;
+      padding:4rem 1.25rem 2rem;
+      position:relative;
+      overflow:hidden;
+    }
+    header::before{
+      content:"";
+      position:absolute;
+      inset:auto -8rem -9rem auto;
+      width:26rem;
+      height:26rem;
+      background:linear-gradient(135deg,rgba(0,168,168,.25),rgba(239,99,81,.18));
+      border-radius:50%;
+      filter:blur(2px);
+    }
+    .hero{
+      width:min(1180px,100%);
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:2rem;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    .hero-card,.panel,.topic,.profile,.reference-card,.video-card,.system-card{
+      background:rgba(255,255,255,.9);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--sombra);
+      border-radius:var(--radio);
+    }
+    .hero-card{padding:2.25rem}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.55rem;
+      padding:.42rem .82rem;
+      border-radius:999px;
+      background:rgba(0,168,168,.11);
+      color:#075e5e;
+      font-weight:800;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      font-size:.78rem;
+    }
+    h1{
+      font-size:clamp(2.25rem,6vw,5.25rem);
+      line-height:.96;
+      margin:1rem 0;
+      color:var(--azul);
+      letter-spacing:-.06em;
+    }
+    h1 span{color:var(--turquesa)}
+    h2{
+      font-size:clamp(1.9rem,3vw,3rem);
+      line-height:1.05;
+      color:var(--azul);
+      margin:.2rem 0 1.25rem;
+      letter-spacing:-.035em;
+    }
+    h3{color:var(--azul2);margin:.2rem 0 .55rem;font-size:1.27rem}
+    h4{margin:.4rem 0 .2rem;color:var(--azul)}
+    p{margin:.35rem 0 1rem}
+    .lead{font-size:1.13rem;color:#36546c;max-width:72ch}
+    .facts{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:.75rem;
+      margin-top:1.25rem;
+    }
+    .fact{
+      padding:1rem;
+      background:linear-gradient(180deg,#fff,rgba(238,242,247,.65));
+      border-radius:18px;
+      border:1px solid #e8eef5;
+    }
+    .fact strong{display:block;color:var(--azul);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+    .fact span{font-weight:700}
+    .cover-visual{
+      padding:1rem;
+      overflow:hidden;
+      position:relative;
+    }
+    .cover-visual img{
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:contain;
+      border-radius:20px;
+      background:#fff;
+      display:block;
+    }
+    .cover-caption{
+      position:absolute;
+      left:2rem;
+      right:2rem;
+      bottom:2rem;
+      padding:1rem;
+      border-radius:18px;
+      color:#fff;
+      background:linear-gradient(135deg,rgba(16,42,67,.94),rgba(31,78,121,.78));
+      font-size:.95rem;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);
+    }
+    nav{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(255,255,255,.86);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid #dde7f0;
+    }
+    .nav-inner{
+      width:min(1180px,100%);
+      margin:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      padding:.8rem 1rem;
+      justify-content:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--azul);
+      font-weight:800;
+      padding:.55rem .78rem;
+      border-radius:999px;
+      transition:.2s ease;
+      font-size:.92rem;
+    }
+    nav a:hover{background:var(--azul);color:white}
+    main{width:min(1180px,100%);margin:auto;padding:2.5rem 1rem 4rem}
+    section{scroll-margin-top:6rem;margin-bottom:3.2rem}
+    .panel{padding:1.5rem}
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1rem;
+      margin-top:1rem;
+    }
+    .profile{
+      box-shadow:none;
+      border:1px solid #e8eef5;
+      padding:1rem;
+      background:linear-gradient(180deg,#fff,#f7fbff);
+    }
+    .profile .name{font-weight:900;color:var(--azul)}
+    .profile .num{color:#55708a;font-weight:800}
+    .system-overview{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:1rem;
+      margin-top:1rem;
+    }
+    .system-card{padding:1rem;box-shadow:none;border:1px solid #e8eef5;background:linear-gradient(180deg,#fff,#f7fbff)}
+    .system-card strong{display:block;color:var(--turquesa);font-size:1.5rem;line-height:1}
+    .topic-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:1rem;
+    }
+    .topic{padding:1.25rem;overflow:hidden;position:relative}
+    .topic::after{
+      content:"";
+      position:absolute;
+      width:9rem;
+      height:9rem;
+      border-radius:50%;
+      right:-4.5rem;
+      top:-4.5rem;
+      background:rgba(0,168,168,.1);
+    }
+    .topic ul{margin:.4rem 0 0;padding-left:1.1rem}
+    .topic li{margin:.3rem 0}
+    .wide{grid-column:1/-1}
+    figure{
+      margin:1.25rem 0 0;
+      padding:.8rem;
+      border:1px solid #e8eef5;
+      border-radius:20px;
+      background:#fff;
+    }
+    figure img{
+      width:100%;
+      max-height:440px;
+      object-fit:contain;
+      border-radius:14px;
+      background:#f6f8fb;
+      display:block;
+    }
+    figcaption{font-size:.86rem;color:#5d7489;margin-top:.55rem}
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;background:white}
+    th,td{padding:.85rem;border-bottom:1px solid #e8eef5;vertical-align:top;text-align:left}
+    th{background:#102a43;color:white}
+    tr:last-child td{border-bottom:0}
+    .definition{
+      padding:1rem 1.1rem;
+      border-left:6px solid var(--turquesa);
+      background:#eefafa;
+      border-radius:18px;
+      margin:1rem 0;
+    }
+    .video-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:1rem;
+      margin-top:1rem;
+    }
+    .video-card{padding:1rem;box-shadow:none;border:1px solid #e8eef5;background:#fff}
+    .video-thumbnail{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      aspect-ratio:16/9;
+      border-radius:18px;
+      overflow:hidden;
+      background:linear-gradient(135deg,#102a43,#1f4e79);
+      color:white;
+      text-decoration:none;
+      text-align:center;
+      margin-bottom:.8rem;
+      box-shadow:0 12px 28px rgba(16,42,67,.18);
+    }
+    .video-thumbnail::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at center,rgba(255,255,255,.12),transparent 42%),linear-gradient(135deg,rgba(0,168,168,.28),rgba(239,99,81,.16));
+    }
+    .video-thumbnail-content{position:relative;z-index:1;padding:1rem}
+    .play-button{
+      width:78px;
+      height:78px;
+      margin:0 auto .7rem;
+      border-radius:50%;
+      background:#fff;
+      color:#102a43;
+      display:grid;
+      place-items:center;
+      font-size:2.25rem;
+      font-weight:900;
+      box-shadow:0 16px 38px rgba(0,0,0,.28);
+      padding-left:.25rem;
+    }
+    .video-thumbnail strong{display:block;font-size:1.05rem;line-height:1.25}
+    .video-thumbnail small{display:block;margin-top:.25rem;color:#dce7f0;font-weight:700}
+    .video-card h3{margin-top:.7rem}
+    .plain-url{
+      display:block;
+      overflow-wrap:anywhere;
+      font-size:.82rem;
+      color:#55708a;
+      background:#f6f8fb;
+      border:1px solid #e8eef5;
+      border-radius:12px;
+      padding:.55rem .65rem;
+      margin-top:.7rem;
+    }
+    .reference-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .reference-card{padding:1rem;box-shadow:none;border:1px solid #e8eef5}
+    footer{
+      background:var(--azul);
+      color:#dce7f0;
+      padding:2rem 1rem;
+      text-align:center;
+    }
+    footer strong{color:white}
+    @media(max-width:980px){
+      .hero,.topic-grid,.team-grid,.reference-list,.video-grid{grid-template-columns:1fr}
+      .facts{grid-template-columns:1fr}
+      .system-overview{grid-template-columns:1fr 1fr}
+      header{min-height:auto}
+    }
+    @media(max-width:560px){.system-overview{grid-template-columns:1fr}.hero-card{padding:1.3rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="hero-card">
+        <div class="badge">Ciencias de la Vida · Anatomía y Fisiología Humana</div>
+        <h1>Aparatos y sistemas del <span>cuerpo humano</span></h1>
+        <p class="lead">Infografía web profesional sobre la organización anatómica y fisiológica del cuerpo humano. Presenta sistemas de percepción, locomoción, regulación, defensa, transporte, intercambio, excreción y reproducción, con imágenes anatómicas modernas de OpenStax Anatomy and Physiology 2e y recursos audiovisuales de apoyo.</p>
+        <div class="facts">
+          <div class="fact"><strong>Actividad</strong><span>Infografía de Biomoléculas</span></div>
+          <div class="fact"><strong>Modalidad</strong><span>Equipo · Escenario virtual · 8 horas</span></div>
+          <div class="fact"><strong>Grupo y semestre</strong><span>Grupo 16 · 4° semestre</span></div>
+          <div class="fact"><strong>Docente</strong><span>Héctor Hugo Ríos Cortés</span></div>
+        </div>
+      </div>
+      <div class="cover-visual panel">
+        <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/396b721fa42661991f46848191e060757148dcca" alt="Esqueleto axial y apendicular humano" />
+        <div class="cover-caption"><strong>Imagen principal:</strong> sistema esquelético axial y apendicular. Fuente visual: OpenStax Anatomy and Physiology 2e.</div>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#equipo">Equipo</a>
+      <a href="#organizacion">Organización</a>
+      <a href="#percepcion">Percepción</a>
+      <a href="#locomocion">Locomoción</a>
+      <a href="#autorregulacion">Autorregulación</a>
+      <a href="#intercambio">Intercambio</a>
+      <a href="#reproduccion">Reproducción</a>
+      <a href="#videos">Videos</a>
+      <a href="#referencias">APA 7</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="equipo" class="panel">
+      <h2>Datos del equipo</h2>
+      <p>Integrantes de la actividad colaborativa.</p>
+      <div class="team-grid">
+        <div class="profile"><div class="name">Rodrigo Pérez Hernández</div><div class="num">No. de cuenta: 515666</div></div>
+        <div class="profile"><div class="name">Ian Josué Lugo De Labra</div><div class="num">No. de cuenta: 522906</div></div>
+        <div class="profile"><div class="name">Lisandro Soto Pineda</div><div class="num">No. de cuenta: 515749</div></div>
+        <div class="profile"><div class="name">Gonzaga Estrada Melissa Fátima</div><div class="num">No. de cuenta: 513056</div></div>
+        <div class="profile"><div class="name">Bustamante Urdaneta Arianna Valentina</div><div class="num">No. de cuenta: 521962</div></div>
+        <div class="profile"><div class="name">Héctor Hugo Ríos Cortés</div><div class="num">Docente</div></div>
+      </div>
+    </section>
+
+    <section id="organizacion" class="panel">
+      <h2>Organización funcional del cuerpo humano</h2>
+      <p>El organismo humano se organiza en niveles jerárquicos: células, tejidos, órganos, aparatos y sistemas. La anatomía estudia la estructura; la fisiología explica la función. Ambas disciplinas se integran porque la forma de cada tejido u órgano determina cómo puede funcionar.</p>
+      <p>La homeostasis es la conservación dinámica de condiciones internas compatibles con la vida. La temperatura corporal, la glucemia, la presión arterial, el pH sanguíneo, el volumen de agua y la concentración de electrolitos se mantienen por mecanismos de retroalimentación. En la mayoría de los casos predomina la retroalimentación negativa: un cambio se detecta, se procesa y se corrige para volver al intervalo fisiológico.</p>
+      <div class="system-overview">
+        <div class="system-card"><strong>01</strong><h4>Tegumentario</h4><p>Piel, anexos cutáneos y membranas protectoras.</p></div>
+        <div class="system-card"><strong>02</strong><h4>Sentidos</h4><p>Vista, audición, equilibrio, gusto, olfato y sensibilidad somática.</p></div>
+        <div class="system-card"><strong>03</strong><h4>Óseo-articular</h4><p>Soporte, protección, palancas de movimiento y reserva mineral.</p></div>
+        <div class="system-card"><strong>04</strong><h4>Muscular</h4><p>Movimiento, postura, estabilidad articular y producción de calor.</p></div>
+        <div class="system-card"><strong>05</strong><h4>Nervioso</h4><p>Control rápido por impulsos eléctricos y neurotransmisores.</p></div>
+        <div class="system-card"><strong>06</strong><h4>Endocrino</h4><p>Control hormonal de metabolismo, crecimiento y reproducción.</p></div>
+        <div class="system-card"><strong>07</strong><h4>Linfático-inmunológico</h4><p>Drenaje de líquidos, defensa innata, defensa adaptativa y memoria inmunitaria.</p></div>
+        <div class="system-card"><strong>08</strong><h4>Cardiorrespiratorio</h4><p>Transporte sanguíneo, intercambio de gases y distribución de oxígeno.</p></div>
+        <div class="system-card"><strong>09</strong><h4>Digestivo</h4><p>Digestión, absorción, metabolismo inicial y eliminación fecal.</p></div>
+        <div class="system-card"><strong>10</strong><h4>Urinario/excretor</h4><p>Filtración renal, equilibrio hídrico, pH y eliminación de desechos nitrogenados.</p></div>
+        <div class="system-card"><strong>11</strong><h4>Reproductor</h4><p>Gametos, hormonas sexuales, fecundación y continuidad biológica.</p></div>
+        <div class="system-card"><strong>12</strong><h4>Integración</h4><p>Todos los sistemas cooperan para mantener la homeostasis.</p></div>
+      </div>
+    </section>
+
+    <section id="percepcion">
+      <h2>Percepción del entorno</h2>
+      <div class="topic-grid">
+        <article class="topic">
+          <h3>Sistema tegumentario: piel y funciones</h3>
+          <p>La piel es un órgano compuesto por epidermis, dermis e hipodermis. Su superficie protege contra traumatismos, radiación ultravioleta, pérdida excesiva de agua y entrada de microorganismos. También participa en la termorregulación mediante sudoración, vasodilatación y vasoconstricción cutánea.</p>
+          <p>La epidermis es epitelio plano estratificado queratinizado; la dermis contiene tejido conectivo, fibras de colágeno y elastina, vasos sanguíneos, nervios, folículos pilosos y glándulas; la hipodermis contiene tejido adiposo que amortigua y conserva calor.</p>
+          <ul>
+            <li><strong>Queratinocitos:</strong> producen queratina y refuerzan la barrera física.</li>
+            <li><strong>Melanocitos:</strong> sintetizan melanina y contribuyen a protección frente a radiación UV.</li>
+            <li><strong>Receptores cutáneos:</strong> detectan presión, tacto fino, vibración, dolor y temperatura.</li>
+          </ul>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/e6f48dafa8ec810f4b5ffb432f8e6e21cacee048" alt="Capas de la piel y anexos cutáneos" />
+            <figcaption>Capas y anexos de la piel. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+
+        <article class="topic">
+          <h3>Tegumentos internos y membranas corporales</h3>
+          <p>Las membranas internas recubren cavidades, órganos y superficies que requieren protección, lubricación o intercambio. Las mucosas revisten conductos que comunican con el exterior; las serosas reducen fricción en cavidades cerradas; las sinoviales lubrican articulaciones móviles.</p>
+          <ul>
+            <li><strong>Mucosas:</strong> digestiva, respiratoria, urinaria y reproductora; secretan moco y participan en defensa local.</li>
+            <li><strong>Serosas:</strong> pleura, pericardio y peritoneo; permiten movimiento de pulmones, corazón y vísceras.</li>
+            <li><strong>Sinoviales:</strong> producen líquido sinovial, disminuyen fricción y nutren cartílago articular.</li>
+          </ul>
+        </article>
+
+        <article class="topic wide">
+          <h3>Órganos de los sentidos</h3>
+          <div class="topic-grid">
+            <div>
+              <h4>Vista</h4>
+              <p>El ojo convierte estímulos luminosos en señales nerviosas. La córnea y el cristalino enfocan la luz; la retina contiene bastones para visión en baja iluminación y conos para color y alta resolución. La información viaja por el nervio óptico hacia el encéfalo.</p>
+            </div>
+            <div>
+              <h4>Audición y equilibrio</h4>
+              <p>El oído externo capta sonido, el oído medio transmite vibraciones mediante huesecillos, y la cóclea transforma vibración en potenciales nerviosos. El utrículo, sáculo y conductos semicirculares informan posición y aceleración cefálica para mantener el equilibrio.</p>
+            </div>
+            <div>
+              <h4>Gusto</h4>
+              <p>Los botones gustativos detectan sustancias químicas disueltas. Los sabores básicos —dulce, salado, ácido, amargo y umami— ayudan a evaluar valor nutritivo, presencia de sales, acidez y posibles toxinas.</p>
+            </div>
+            <div>
+              <h4>Olfato</h4>
+              <p>El epitelio olfatorio contiene neuronas receptoras que detectan moléculas volátiles. Sus conexiones con estructuras límbicas explican la relación entre olores, memoria y respuesta emocional.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="locomocion">
+      <h2>Locomoción</h2>
+      <div class="topic-grid">
+        <article class="topic">
+          <h3>Sistema óseo y articular</h3>
+          <p>El sistema óseo incluye huesos, cartílagos, ligamentos y articulaciones. El esqueleto axial protege encéfalo, médula espinal, corazón y pulmones; el esqueleto apendicular permite movilidad de extremidades. Los huesos almacenan calcio y fosfato, contienen médula ósea y actúan como palancas para la contracción muscular.</p>
+          <p>Las articulaciones se clasifican según movilidad: sinartrosis, anfiartrosis y diartrosis. Las diartrosis son sinoviales: poseen cápsula articular, cavidad sinovial, cartílago articular y líquido sinovial. Esta estructura permite movimientos como flexión, extensión, abducción, aducción, rotación y circunducción.</p>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/396b721fa42661991f46848191e060757148dcca" alt="Esqueleto axial y apendicular" />
+            <figcaption>División axial y apendicular del esqueleto humano. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+        <article class="topic">
+          <h3>Sistema muscular</h3>
+          <p>El tejido muscular tiene excitabilidad, contractilidad, extensibilidad y elasticidad. El músculo esquelético se une a huesos mediante tendones y permite movimiento voluntario; el músculo cardiaco forma el miocardio; el músculo liso se localiza en vasos, bronquios y vísceras.</p>
+          <p>La contracción del músculo esquelético depende de la unión neuromuscular, liberación de acetilcolina, despolarización de la fibra muscular, liberación de calcio desde el retículo sarcoplásmico y deslizamiento de filamentos de actina y miosina. El ATP es necesario para el ciclo de puentes cruzados y para la relajación.</p>
+          <ul>
+            <li><strong>Agonista:</strong> músculo principal que ejecuta la acción.</li>
+            <li><strong>Antagonista:</strong> músculo que se opone o controla el movimiento.</li>
+            <li><strong>Sinergista:</strong> estabiliza articulaciones o ayuda al agonista.</li>
+          </ul>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/ae0dd7a07b209f9a709b8c57f5e30213ac61b9fe" alt="Tipos de tejido muscular" />
+            <figcaption>Tejido muscular esquelético, liso y cardiaco. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="autorregulacion">
+      <h2>Autorregulación</h2>
+      <div class="topic-grid">
+        <article class="topic">
+          <h3>Sistema nervioso</h3>
+          <p>El sistema nervioso coordina respuestas rápidas mediante impulsos eléctricos y neurotransmisores. Se divide en sistema nervioso central —encéfalo y médula espinal— y sistema nervioso periférico —nervios y ganglios—. Su función integra percepción, movimiento, memoria, lenguaje, emociones, reflejos y regulación visceral.</p>
+          <p>Las neuronas reciben señales por dendritas, integran información en el soma y transmiten potenciales de acción por el axón. La sinapsis puede ser química o eléctrica. Las células gliales sostienen el tejido nervioso, producen mielina, regulan el medio extracelular y participan en defensa.</p>
+          <ul>
+            <li><strong>Somático:</strong> controla musculatura esquelética y sensibilidad consciente.</li>
+            <li><strong>Autónomo:</strong> regula vísceras, glándulas y vasos; incluye divisiones simpática y parasimpática.</li>
+            <li><strong>Entérico:</strong> red nerviosa propia del tubo digestivo que controla motilidad y secreciones.</li>
+          </ul>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/8f2bb6eaf9e5b57aa56c5679502525b6815c36a7" alt="Cerebro humano: vista lateral y anterior" />
+            <figcaption>Cerebro humano y principales regiones. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+        <article class="topic">
+          <h3>Sistema endocrino</h3>
+          <p>El sistema endocrino coordina procesos lentos y sostenidos por hormonas. Las hormonas son mensajeros químicos que viajan por sangre y modifican la actividad de células blanco. El hipotálamo y la hipófisis integran señales nerviosas y endocrinas; la tiroides regula metabolismo; las paratiroides regulan calcio; el páncreas endocrino regula glucosa; las suprarrenales participan en estrés y balance hidroelectrolítico.</p>
+          <p>Muchas hormonas se controlan por retroalimentación negativa. Cuando la concentración hormonal o su efecto fisiológico se eleva, se reduce la secreción; cuando disminuye, se incrementa. Esto estabiliza variables como glucemia, osmolaridad, presión arterial y metabolismo.</p>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/eade2d286c1bf61900ea443ba642f097fc0c334d" alt="Glándulas del sistema endocrino" />
+            <figcaption>Glándulas endocrinas y localización general. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+        <article class="topic wide">
+          <h3>Sistema linfático e inmunológico</h3>
+          <p>El sistema linfático recupera líquido intersticial, lo devuelve a la sangre, transporta lípidos absorbidos en el intestino y facilita la vigilancia inmunológica. Los vasos linfáticos conducen linfa hacia ganglios, donde se filtran antígenos y se activan linfocitos.</p>
+          <p>La inmunidad innata actúa de manera rápida e inespecífica mediante barreras, inflamación, fagocitos, complemento y células NK. La inmunidad adaptativa es específica y genera memoria; depende principalmente de linfocitos B, linfocitos T y células presentadoras de antígeno.</p>
+          <div class="topic-grid">
+            <div><h4>Órganos primarios</h4><p>Médula ósea y timo: producción, maduración y selección de linfocitos.</p></div>
+            <div><h4>Órganos secundarios</h4><p>Ganglios linfáticos, bazo y tejido linfoide asociado a mucosas: inicio de respuestas adaptativas.</p></div>
+          </div>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/c49b9629fad315ba5bdbc74916316fe2c07c42c9" alt="Sistema linfático humano" />
+            <figcaption>Vasos y órganos linfáticos. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="intercambio">
+      <h2>Intercambio y transporte</h2>
+      <div class="topic-grid">
+        <article class="topic">
+          <h3>Aparato cardiovascular</h3>
+          <p>El aparato cardiovascular transporta gases, nutrientes, hormonas, células inmunitarias, calor y productos de desecho. El corazón actúa como bomba muscular de cuatro cavidades: aurícula derecha, ventrículo derecho, aurícula izquierda y ventrículo izquierdo. La circulación pulmonar lleva sangre hacia pulmones para intercambio gaseoso; la circulación sistémica distribuye sangre oxigenada a tejidos.</p>
+          <p>Las arterias soportan alta presión y conducen sangre desde el corazón; las venas devuelven sangre y poseen válvulas; los capilares permiten intercambio por difusión, filtración y reabsorción. El ciclo cardiaco alterna diástole —llenado— y sístole —eyección—.</p>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/cb38dd834e8826a56e8ca566a629460d056d2e83" alt="Anatomía externa del corazón humano" />
+            <figcaption>Anatomía externa del corazón, vista anterior y posterior. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+        <article class="topic">
+          <h3>Aparato respiratorio</h3>
+          <p>El aparato respiratorio permite entrada de oxígeno, eliminación de dióxido de carbono, regulación ácido-base, fonación y olfacción. Sus estructuras se dividen funcionalmente en zona conductora —cavidad nasal, faringe, laringe, tráquea, bronquios y bronquiolos— y zona respiratoria —bronquiolos respiratorios, conductos alveolares y alvéolos—.</p>
+          <p>En los alvéolos, la membrana respiratoria es muy delgada y está rodeada por capilares. El oxígeno difunde hacia la sangre y se une a hemoglobina; el dióxido de carbono difunde hacia el aire alveolar para ser eliminado. La ventilación depende de la contracción del diafragma y músculos intercostales.</p>
+          <figure>
+            <img src="https://open.oregonstate.education/app/uploads/sites/289/2024/11/2309_The_Respiratory_Zone.jpg" alt="Bronquiolos, alvéolos y capilares pulmonares" />
+            <figcaption>Zona respiratoria: bronquiolos, conductos alveolares, alvéolos y capilares. Fuente: Anatomy & Physiology 2e, Open Oregon/OpenStax.</figcaption>
+          </figure>
+        </article>
+        <article class="topic">
+          <h3>Aparato digestivo</h3>
+          <p>El aparato digestivo convierte alimentos en nutrientes absorbibles y elimina residuos no digeribles. El tubo digestivo incluye boca, faringe, esófago, estómago, intestino delgado, intestino grueso, recto y ano. Sus órganos accesorios son dientes, lengua, glándulas salivales, hígado, vesícula biliar y páncreas.</p>
+          <p>La digestión mecánica fragmenta el alimento; la digestión química usa enzimas y secreciones; la absorción ocurre principalmente en intestino delgado; el colon absorbe agua y electrolitos. El sistema nervioso entérico y las hormonas digestivas regulan motilidad, secreción y flujo sanguíneo.</p>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/abe85277d60c52f85be133e1b5ddc40aea009e1c" alt="Órganos del sistema digestivo humano" />
+            <figcaption>Órganos principales y accesorios del aparato digestivo. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+        <article class="topic">
+          <h3>Sistema excretor o urinario</h3>
+          <p>El sistema urinario está formado por riñones, uréteres, vejiga urinaria y uretra. Sus funciones no se limitan a producir orina: regula volumen plasmático, osmolaridad, concentración de iones, pH, presión arterial y eliminación de urea, creatinina y otros compuestos.</p>
+          <p>La nefrona es la unidad funcional renal. En el corpúsculo renal ocurre filtración; en los túbulos se realiza reabsorción de agua, glucosa, aminoácidos e iones, además de secreción de sustancias hacia el filtrado. La hormona antidiurética y la aldosterona ajustan la reabsorción de agua y sodio.</p>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/653b249cf80343429fe075f8c90ff10be9b377cc" alt="Aparato yuxtaglomerular y glomérulo" />
+            <figcaption>Glomérulo y aparato yuxtaglomerular. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="reproduccion">
+      <h2>Reproducción</h2>
+      <div class="topic-grid">
+        <article class="topic">
+          <h3>Aparato reproductor masculino</h3>
+          <p>El aparato reproductor masculino produce espermatozoides, secreta testosterona y deposita semen. Incluye testículos, epidídimos, conductos deferentes, vesículas seminales, próstata, glándulas bulbouretrales, uretra y pene. Los testículos contienen túbulos seminíferos donde ocurre espermatogénesis; las células de Leydig producen testosterona y las células de Sertoli sostienen el desarrollo espermático.</p>
+        </article>
+        <article class="topic">
+          <h3>Aparato reproductor femenino</h3>
+          <p>El aparato reproductor femenino produce ovocitos, secreta estrógenos y progesterona, permite fecundación, implantación, gestación y parto. Incluye ovarios, trompas uterinas, útero, vagina y vulva. El ciclo ovárico regula desarrollo folicular, ovulación y cuerpo lúteo; el ciclo uterino modifica el endometrio para una posible implantación.</p>
+          <figure>
+            <img src="https://openstax.org/apps/image-cdn/v1/f%3Dwebp/apps/archive/20260407.195030/resources/73303db4a2173bd0439329a926d471a249d7e6c2" alt="Aparato reproductor femenino" />
+            <figcaption>Órganos del aparato reproductor femenino. Fuente: OpenStax Anatomy and Physiology 2e.</figcaption>
+          </figure>
+        </article>
+        <article class="topic">
+          <h3>Gametogénesis</h3>
+          <p>La gametogénesis forma células sexuales haploides mediante meiosis. La espermatogénesis inicia en la pubertad y produce espermatozoides de forma continua. La ovogénesis comienza antes del nacimiento; después de la pubertad, en cada ciclo ovárico se reanuda la maduración de un grupo de folículos y normalmente se libera un ovocito secundario.</p>
+          <p>La reducción cromosómica es esencial porque los gametos contienen 23 cromosomas. Al unirse durante la fecundación, se restaura el número diploide de 46 cromosomas en el cigoto.</p>
+        </article>
+        <article class="topic">
+          <h3>Fecundación</h3>
+          <p>La fecundación suele ocurrir en la ampolla de la trompa uterina. El espermatozoide debe capacitarse, realizar reacción acrosómica, atravesar la corona radiada y zona pelúcida, y fusionarse con la membrana del ovocito. Después se bloquea la polispermia, se completan divisiones meióticas y se fusionan pronúcleos.</p>
+          <p>El cigoto inicia segmentación mitótica, forma mórula y blastocisto, y este último puede implantarse en el endometrio si las condiciones hormonales y uterinas son adecuadas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="videos" class="panel">
+      <h2>Videos educativos de apoyo</h2>
+      <p>Material audiovisual complementario seleccionado para reforzar tres sistemas esenciales. Cada video tiene un enlace directo que abre en la misma pestaña; este formato evita reproductores incrustados, permisos externos y bloqueos por ventanas emergentes.</p>
+      <div class="video-grid">
+        <article class="video-card">
+          <a class="video-thumbnail" href="https://www.youtube.com/watch?v=jSPQQYESN5c">
+            <div class="video-thumbnail-content">
+              <div class="play-button">▶</div>
+              <strong>Video: Sistema cardiovascular</strong>
+              <small>Tocar aquí para abrir el video</small>
+            </div>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=jSPQQYESN5c">Sistema cardiovascular</a></h3>
+          <p>Video de apoyo sobre corazón, vasos sanguíneos, circulación pulmonar, circulación sistémica y transporte de sustancias por la sangre.</p>
+          <p><a class="alt-link" href="https://www.youtube.com/watch?v=jSPQQYESN5c">Abrir video del sistema cardiovascular</a></p>
+          <span class="plain-url">https://www.youtube.com/watch?v=jSPQQYESN5c</span>
+        </article>
+        <article class="video-card">
+          <a class="video-thumbnail" href="https://www.youtube.com/watch?v=ju28grqrnhE">
+            <div class="video-thumbnail-content">
+              <div class="play-button">▶</div>
+              <strong>Video: Aparato respiratorio</strong>
+              <small>Tocar aquí para abrir el video</small>
+            </div>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=ju28grqrnhE">Aparato respiratorio</a></h3>
+          <p>Video de apoyo sobre vías respiratorias, pulmones, ventilación pulmonar e intercambio gaseoso en los alvéolos.</p>
+          <p><a class="alt-link" href="https://www.youtube.com/watch?v=ju28grqrnhE">Abrir video del aparato respiratorio</a></p>
+          <span class="plain-url">https://www.youtube.com/watch?v=ju28grqrnhE</span>
+        </article>
+        <article class="video-card">
+          <a class="video-thumbnail" href="https://www.youtube.com/watch?v=_DSntfLTNuU">
+            <div class="video-thumbnail-content">
+              <div class="play-button">▶</div>
+              <strong>Video: Sistema nervioso</strong>
+              <small>Tocar aquí para abrir el video</small>
+            </div>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=_DSntfLTNuU">Sistema nervioso</a></h3>
+          <p>Video de apoyo sobre neuronas, encéfalo, médula espinal, nervios y coordinación de respuestas corporales.</p>
+          <p><a class="alt-link" href="https://www.youtube.com/watch?v=_DSntfLTNuU">Abrir video del sistema nervioso</a></p>
+          <span class="plain-url">https://www.youtube.com/watch?v=_DSntfLTNuU</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="referencias" class="panel">
+      <h2>Fuentes de referencia en formato APA 7</h2>
+      <div class="reference-list">
+        <div class="reference-card">Betts, J. G., Young, K. A., Wise, J. A., Johnson, E., Poe, B., Kruse, D. H., Korol, O., Johnson, J. E., Womble, M., & DeSaix, P. (2022). <em>Anatomy and physiology 2e</em>. OpenStax. https://openstax.org/details/books/anatomy-and-physiology-2e</div>
+        <div class="reference-card">Biga, L. M. (Ed.). (2025). <em>Anatomy & physiology 2e</em>. Open Oregon Educational Resources. https://open.oregonstate.education/anatomy2e/</div>
+        <div class="reference-card">Drake, R. L., Vogl, A. W., & Mitchell, A. W. M. (2022). <em>Gray. Anatomía para estudiantes</em>. Elsevier.</div>
+        <div class="reference-card">Marieb, E. N., & Hoehn, K. (2018). <em>Anatomía y fisiología humana</em> (9.ª ed.). Pearson.</div>
+        <div class="reference-card">Tortora, G. J., & Derrickson, B. H. (2018). <em>Principios de anatomía y fisiología</em>. Editorial Médica Panamericana / Wiley.</div>
+        <div class="reference-card">Khan Academy. (s. f.). <em>Health and medicine: human anatomy and physiology videos</em>. https://www.khanacademy.org/science/health-and-medicine</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>4° semestre · Grupo 16</strong><br />Infografía web de Anatomía y Fisiología Humana. Actividad colaborativa en modalidad virtual.
+  </footer>
+</body>
+</html>
